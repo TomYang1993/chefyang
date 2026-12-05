@@ -192,6 +192,16 @@ footer.site small { display: block; margin-top: 64px; font-size: 0.95rem; opacit
 .cat-head .lede { font-size: clamp(1.15rem, 1.6vw, 1.4rem); max-width: 40ch; margin: 36px 0 0; }
 @media (min-width: 900px) { .cat-head { padding-top: 56px; } }
 
+/* Kitchen gear: tools gathered from every recipe */
+.gear-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 3px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.gear-list li { background: var(--sunk); padding: 22px 24px; display: grid; gap: 8px; align-content: start; }
+.gear-list p { margin: 0; color: var(--muted); font-size: 1rem; }
+.gear-list small { font-size: 0.9rem; color: var(--muted); }
+.gear-buy { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; text-decoration: none; }
+.gear-buy strong { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.015em; }
+.gear-buy .go { flex: none; font-size: 0.95rem; font-weight: 600; color: var(--accent-text); }
+.gear-buy:hover strong { color: var(--accent-text); }
+
 /* Phone: two columns of dishes instead of one long stack */
 @media (max-width: 599px) {
   .grid { grid-template-columns: repeat(3, 1fr); gap: 2px; }

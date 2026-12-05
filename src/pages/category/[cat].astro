@@ -2,20 +2,50 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import RecipeGrid from '../../components/RecipeGrid.astro';
-import { CATEGORIES } from '../../site.config';
+import { CATEGORIES, amazonLink } from '../../site.config';
 export function getStaticPaths() {
   return Object.keys(CATEGORIES).map((cat) => ({ params: { cat } }));
 }
 const { cat } = Astro.params as { cat: keyof typeof CATEGORIES };
 const info = CATEGORIES[cat];
-const recipes = (await getCollection('recipes')).filter((r) => r.data.category === cat);
+const all = (await getCollection('recipes')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const recipes = all.filter((r) => r.data.category === cat);
+
+// Kitchen gear: every tool the recipes recommend, merged by name, with the recipes that use it.
+type Tool = { name: string; why: string; search: string; usedIn: { href: string; title: string }[] };
+const tools = new Map<string, Tool>();
+if (cat === 'kitchen-gear') {
+  for (const r of all) for (const g of r.data.gear) {
+    const key = g.name.toLowerCase();
+    const t = tools.get(key) ?? { ...g, usedIn: [] };
+    t.usedIn.push({ href: `/${r.id}/`, title: r.data.title });
+    tools.set(key, t);
+  }
+}
+const gear = [...tools.values()].sort((a, b) => b.usedIn.length - a.usedIn.length || a.name.localeCompare(b.name));
+const count = recipes.length === 1 ? 'One recipe so far.' : recipes.length ? `${recipes.length} recipes so far.` : '';
 ---
 <Base title={info.name} description={`${info.name} recipes from ChefYang, the AI chef. ${info.blurb}`}>
   <div class="wrap">
     <section class="cat-head">
       <h1 class="rise">{info.name}</h1>
-      <p class="lede rise">{info.blurb} {recipes.length === 1 ? 'One recipe so far.' : recipes.length ? `${recipes.length} recipes so far.` : ''}</p>
+      <p class="lede rise">{info.blurb} {gear.length ? `${gear.length} tools, from the recipes on this site.` : count}</p>
     </section>
-    {recipes.length ? <RecipeGrid recipes={recipes} /> : <p class="empty">No recipes here yet. The first ones are being written. <a href="/">See every recipe</a>.</p>}
+    {recipes.length > 0 && <RecipeGrid recipes={recipes} />}
+    {gear.length > 0 && <>
+      <p class="note">Amazon links are affiliate links: as an Amazon Associate I earn from qualifying purchases.</p>
+      <ul class="gear-list">
+        {gear.map((g) => (
+          <li>
+            <a class="gear-buy" href={amazonLink(g.search)} rel="sponsored nofollow noopener" target="_blank">
+              <strong>{g.name}</strong><span class="go">On Amazon</span>
+            </a>
+            <p>{g.why}</p>
+            <small>Used in {g.usedIn.map((u, i) => <>{i > 0 && ', '}<a href={u.href}>{u.title}</a></>)}</small>
+          </li>
+        ))}
+      </ul>
+    </>}
+    {!recipes.length && !gear.length && <p class="empty">No recipes here yet. The first ones are being written. <a href="/">See every recipe</a>.</p>}
   </div>
 </Base>
