@@ -5,6 +5,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import RecipeGrid from '../components/RecipeGrid.astro';
+import { cardBackground } from '../utils/showcase';
 import { SITE, CATEGORIES, amazonLink, parseIngredient } from '../site.config';
 
 export async function getStaticPaths() {
@@ -44,6 +45,9 @@ const schema = {
 };
 const pinHref = `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(imgUrl)}&description=${encodeURIComponent(d.pins[0]?.title ?? d.title)}`;
 const all = (await getCollection('recipes')).filter((r) => r.id !== recipe.id);
+// Same colour as this recipe's tile in the home-page roll (newest first), so the placeholder cover feels familiar.
+const order = (await getCollection('recipes')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const tone = cardBackground({ image: null } as any, order.findIndex((r) => r.id === recipe.id));
 const related = [...all.filter((r) => r.data.category === d.category), ...all.filter((r) => r.data.category !== d.category)].slice(0, 3);
 ---
 <Base title={d.title} description={d.description} image={`/images/${recipe.id}/og.jpg`} imageAlt={hasHero ? d.image.alt : d.title} type="article">
@@ -69,7 +73,7 @@ const related = [...all.filter((r) => r.data.category === d.category), ...all.fi
         <p class="note">Recipe and photo made with AI. Amazon links below are affiliate links: as an Amazon Associate I earn from qualifying purchases.</p>
       </div>
       <div class="post-media">
-        <Img src={d.image.src} alt={d.image.alt} label={d.title} eager />
+        <Img src={d.image.src} alt={d.image.alt} label={d.title} kicker={`${cat.name} · ${total} min`} tone={tone} eager />
       </div>
     </header>
 

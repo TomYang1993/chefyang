@@ -92,8 +92,12 @@ nav.cats a[aria-current='page'] { text-decoration: underline; text-decoration-co
 @media (min-width: 1100px) { .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
 .empty { padding: 40px 0; }
 
-/* Placeholder until a real photo exists: a flat tone block with the dish name */
-.ph { display: flex; align-items: flex-end; padding: 24px; font: 800 clamp(1.6rem, 2.6vw, 2.4rem)/1 var(--font); letter-spacing: -0.035em; color: var(--ink); background: var(--sunk); }
+/* Placeholder until a real photo exists: a tone block with the dish name (a coloured cover on recipe pages) */
+.ph { display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 24px; font: 800 clamp(1.6rem, 2.6vw, 2.4rem)/1 var(--font); letter-spacing: -0.035em; color: var(--ink); background: var(--sunk); }
+.ph.toned { color: #fff; background: var(--bg); text-shadow: 0 1px 12px rgb(0 0 0 / .25); padding: clamp(20px, 3vw, 40px); }
+.ph-kicker, .ph-soon { font: 700 0.8rem/1.2 var(--font); letter-spacing: 0.12em; text-transform: uppercase; }
+.ph-kicker { order: -1; margin-bottom: auto; }
+.ph-soon { align-self: flex-start; padding: 6px 10px; background: var(--accent); color: var(--accent-ink); text-shadow: none; letter-spacing: 0.08em; }
 
 /* Buttons: flat, square, one fill */
 .btn { display: inline-flex; align-items: center; gap: 8px; font: 600 1rem/1 var(--font); padding: 15px 20px; text-decoration: none; border: 0; border-radius: 0; background: var(--sunk); color: var(--ink); cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease), transform .1s var(--ease); }
@@ -180,7 +184,7 @@ footer.site small { display: block; margin-top: 64px; font-size: 0.95rem; opacit
 @media print { header.site, footer.site, .post-media, .actions, .gear, .section-title, .grid { display: none !important; } .recipe { grid-template-columns: 1fr; margin-top: 32px; } .panel { background: none; padding: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } .rise { animation: none; } }
 
-@media (max-width: 899px) { .post-media { order: -1; } [data-print] { display: none; } }
+@media (max-width: 899px) { .post-media { order: -1; } .post-media .ph { aspect-ratio: 3 / 2; } [data-print] { display: none; } }
 
 /* Category page */
 .cat-head { padding: 40px 0 0; margin-bottom: clamp(72px, 8vw, 120px); }
