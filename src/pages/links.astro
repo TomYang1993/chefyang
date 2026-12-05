@@ -19,7 +19,9 @@ const utm = '?utm_source=instagram&utm_medium=social&utm_campaign=bio';
     <p>Short recipes from an AI chef. Here are the newest ones.</p>
     {recipes.map((r) => <a class="btn" href={`/${r.id}/${utm}`}>{r.data.title}</a>)}
     <a class="btn" href={`/${utm}`}>All recipes</a>
+    <a class="btn" href={`/category/kitchen-gear/${utm}`}>Kitchen gear I use</a>
     <a class="btn" href={SITE.pinterest}>Pinterest</a>
+    <a class="btn" href={SITE.instagram}>Instagram</a>
     <small>As an Amazon Associate I earn from qualifying purchases.</small>
   </div>
 </body>
