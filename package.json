@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "deploy": "astro build && wrangler pages deploy dist --project-name chefyang",
     "images:list": "node scripts/image-list.mjs",
-    "pins": "node scripts/make-pins.mjs && node scripts/make-og.mjs",
+    "pins": "sh -c 'node scripts/make-pins.mjs \"$@\" && node scripts/make-og.mjs \"$@\"' --",
     "og": "node scripts/make-og.mjs"
   },
   "dependencies": {

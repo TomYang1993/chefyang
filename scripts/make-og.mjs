@@ -44,9 +44,12 @@ function titleCard(r) {
   </svg>`;
 }
 
-await jpg(defaultCard()).toFile(path.join(ROOT, 'public/og-default.jpg'));
+// Pass slugs to remake only those recipes' cards (and skip the site default card).
+const only = process.argv.slice(2);
+if (!only.length) await jpg(defaultCard()).toFile(path.join(ROOT, 'public/og-default.jpg'));
 let photo = 0, card = 0;
 for (const r of loadRecipes()) {
+  if (only.length && !only.includes(r.slug)) continue;
   const hero = path.join(ROOT, 'public', r.image.src);
   const out = path.join(ROOT, 'public/images', r.slug, 'og.jpg');
   fs.mkdirSync(path.dirname(out), { recursive: true });

@@ -105,12 +105,12 @@ nav.cats a[aria-current='page'] { text-decoration: underline; text-decoration-co
 
 /* Recipe page */
 .post-head { display: grid; gap: 32px; padding: 40px 0 0; }
-@media (min-width: 900px) { .post-head { grid-template-columns: 1.2fr 1fr; align-items: end; gap: var(--gutter); padding-top: 56px; } }
-.post-head h1 { font-size: clamp(2.8rem, 6.4vw, 6.4rem); margin: 0 0 36px; }
+@media (min-width: 900px) { .post-head { grid-template-columns: 1fr 1.5fr; align-items: end; gap: var(--gutter); padding-top: 56px; } }
+.post-head h1 { font-size: clamp(2.6rem, 5.2vw, 5.2rem); margin: 0 0 36px; }
 .post-head .lede { font-size: clamp(1.15rem, 1.5vw, 1.35rem); max-width: 40ch; margin: 0 0 12px; }
 .post-head .where { font-size: 1rem; margin: 0 0 32px; }
 .post-media { overflow: hidden; background: var(--sunk); }
-.post-media img, .post-media .ph { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
+.post-media img, .post-media .ph { aspect-ratio: 3 / 2; width: 100%; object-fit: cover; }
 .facts { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 0 0 32px; padding: 0; }
 .facts div { display: grid; gap: 2px; }
 .facts dt { font-size: 1rem; color: var(--muted); }
@@ -141,6 +141,11 @@ nav.cats a[aria-current='page'] { text-decoration: underline; text-decoration-co
 .gear .go { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 0.95rem; font-weight: 600; color: var(--accent-text); }
 .gear a:hover strong { color: var(--accent-text); }
 
+.steps li > div > p { margin: 0; }
+.step-photo { margin: 16px 0 8px; overflow: hidden; background: var(--sunk); }
+.step-photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.steps li.done .step-photo { opacity: .45; }
+.steps li.has-photo { padding-bottom: 28px; }
 .method-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
 .method-head p { margin: 0; color: var(--muted); font-size: 1rem; }
 .steps { list-style: none; margin: 32px 0 0; padding: 0; counter-reset: s; }
@@ -177,7 +182,7 @@ footer.site small { display: block; margin-top: 64px; font-size: 0.95rem; opacit
 .links-page .btn { justify-content: flex-start; width: 100%; padding: 18px 20px; }
 .links-page small { margin-top: 16px; color: var(--muted); font-size: 0.95rem; }
 
-@media print { header.site, footer.site, .post-media, .actions, .gear, .section-title, .grid { display: none !important; } .recipe { grid-template-columns: 1fr; margin-top: 32px; } .panel { background: none; padding: 0; } }
+@media print { header.site, footer.site, .post-media, .step-photo, .actions, .gear, .section-title, .grid { display: none !important; } .recipe { grid-template-columns: 1fr; margin-top: 32px; } .panel { background: none; padding: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } .rise { animation: none; } }
 
 @media (max-width: 899px) { .post-media { order: -1; } [data-print] { display: none; } }
