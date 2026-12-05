@@ -1,0 +1,17 @@
+---
+// Served by Cloudflare for any missing page (wrangler.jsonc: not_found_handling "404-page").
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import RecipeGrid from '../components/RecipeGrid.astro';
+const recipes = (await getCollection('recipes')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 6);
+---
+<Base title="Page not found" description="That page is not on ChefYang. Here are the newest recipes instead.">
+  <meta name="robots" content="noindex" slot="head" />
+  <div class="wrap">
+    <section class="cat-head">
+      <h1 class="rise">Burnt it.</h1>
+      <p class="lede rise">That page isn't here. It may have moved, or the link has a typo. <a href="/">See every recipe</a>, or try one of the newest below.</p>
+    </section>
+    <RecipeGrid recipes={recipes} />
+  </div>
+</Base>

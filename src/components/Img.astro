@@ -1,11 +1,16 @@
 ---
-// Shows the real image if it exists in /public, otherwise a placeholder block.
+// Shows the real image if it exists in /public, otherwise a coloured cover with the dish name.
+// `tone` is a CSS background (see cardBackground) so the cover matches the recipe's tile on the home page.
 import fs from 'node:fs';
 import path from 'node:path';
-interface Props { src: string; alt: string; label?: string; eager?: boolean }
-const { src, alt, label, eager = false } = Astro.props;
+interface Props { src: string; alt: string; label?: string; kicker?: string; tone?: string; eager?: boolean }
+const { src, alt, label, kicker, tone, eager = false } = Astro.props;
 const exists = fs.existsSync(path.join(process.cwd(), 'public', src));
 ---
 {exists
-  ? <img src={src} alt={alt} width="1000" height="1500" loading={eager ? 'eager' : 'lazy'} decoding="async" />
-  : <div class="ph" role="img" aria-label={alt}>{label ?? alt}</div>}
+  ? <img src={src} alt={alt} width="1000" height="1500" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
+  : <div class:list={['ph', { toned: tone }]} style={tone ? `--bg:${tone}` : undefined} role="img" aria-label={alt}>
+      {kicker && <span class="ph-kicker">{kicker}</span>}
+      <span class="ph-title">{label ?? alt}</span>
+      <span class="ph-soon">Photo coming soon</span>
+    </div>}

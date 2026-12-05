@@ -42,7 +42,7 @@ header.site .wrap { display: flex; align-items: baseline; justify-content: space
 nav.cats { display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; }
 nav.cats a { white-space: nowrap; font-size: 1rem; text-decoration: none; }
 nav.cats a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 4px; text-underline-offset: 6px; }
-@media (max-width: 760px) { header.site .wrap { flex-direction: column; gap: 12px; } nav.cats { width: 100%; gap: 20px; } }
+@media (max-width: 760px) { header.site .wrap { flex-direction: column; gap: 12px; } nav.cats { width: 100%; flex-wrap: wrap; gap: 6px 20px; } }
 
 /* Home hero: headline left, the newest dish as one dominant picture right */
 .hero { display: grid; gap: 32px; padding: 40px 0 0; }
@@ -92,8 +92,12 @@ nav.cats a[aria-current='page'] { text-decoration: underline; text-decoration-co
 @media (min-width: 1100px) { .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
 .empty { padding: 40px 0; }
 
-/* Placeholder until a real photo exists: a flat tone block with the dish name */
-.ph { display: flex; align-items: flex-end; padding: 24px; font: 800 clamp(1.6rem, 2.6vw, 2.4rem)/1 var(--font); letter-spacing: -0.035em; color: var(--ink); background: var(--sunk); }
+/* Placeholder until a real photo exists: a tone block with the dish name (a coloured cover on recipe pages) */
+.ph { display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 24px; font: 800 clamp(1.6rem, 2.6vw, 2.4rem)/1 var(--font); letter-spacing: -0.035em; color: var(--ink); background: var(--sunk); }
+.ph.toned { color: #fff; background: var(--bg); text-shadow: 0 1px 12px rgb(0 0 0 / .25); padding: clamp(20px, 3vw, 40px); }
+.ph-kicker, .ph-soon { font: 700 0.8rem/1.2 var(--font); letter-spacing: 0.12em; text-transform: uppercase; }
+.ph-kicker { order: -1; margin-bottom: auto; }
+.ph-soon { align-self: flex-start; padding: 6px 10px; background: var(--accent); color: var(--accent-ink); text-shadow: none; letter-spacing: 0.08em; }
 
 /* Buttons: flat, square, one fill */
 .btn { display: inline-flex; align-items: center; gap: 8px; font: 600 1rem/1 var(--font); padding: 15px 20px; text-decoration: none; border: 0; border-radius: 0; background: var(--sunk); color: var(--ink); cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease), transform .1s var(--ease); }
@@ -123,7 +127,7 @@ nav.cats a[aria-current='page'] { text-decoration: underline; text-decoration-co
 .recipe h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); }
 .panel h2 { font-size: clamp(1.7rem, 2.4vw, 2.1rem); }
 .panel { background: var(--sunk); padding: clamp(20px, 2.5vw, 32px); }
-.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 .stepper { display: inline-flex; align-items: center; background: var(--bg); }
 .stepper button { width: 40px; height: 40px; border: 0; background: transparent; color: var(--ink); font: 600 1.2rem/1 var(--font); cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease); }
 .stepper button:hover { background: var(--ink); color: var(--bg); }
@@ -180,13 +184,23 @@ footer.site small { display: block; margin-top: 64px; font-size: 0.95rem; opacit
 @media print { header.site, footer.site, .post-media, .actions, .gear, .section-title, .grid { display: none !important; } .recipe { grid-template-columns: 1fr; margin-top: 32px; } .panel { background: none; padding: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } .rise { animation: none; } }
 
-@media (max-width: 899px) { .post-media { order: -1; } [data-print] { display: none; } }
+@media (max-width: 899px) { .post-media { order: -1; } .post-media .ph { aspect-ratio: 3 / 2; } [data-print] { display: none; } }
 
 /* Category page */
 .cat-head { padding: 40px 0 0; margin-bottom: clamp(72px, 8vw, 120px); }
 .cat-head h1 { font-size: clamp(3rem, 8.2vw, 8.5rem); }
 .cat-head .lede { font-size: clamp(1.15rem, 1.6vw, 1.4rem); max-width: 40ch; margin: 36px 0 0; }
 @media (min-width: 900px) { .cat-head { padding-top: 56px; } }
+
+/* Kitchen gear: tools gathered from every recipe */
+.gear-list { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 3px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.gear-list li { background: var(--sunk); padding: 22px 24px; display: grid; gap: 8px; align-content: start; }
+.gear-list p { margin: 0; color: var(--muted); font-size: 1rem; }
+.gear-list small { font-size: 0.9rem; color: var(--muted); }
+.gear-buy { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; text-decoration: none; }
+.gear-buy strong { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.015em; }
+.gear-buy .go { flex: none; font-size: 0.95rem; font-weight: 600; color: var(--accent-text); }
+.gear-buy:hover strong { color: var(--accent-text); }
 
 /* Phone: two columns of dishes instead of one long stack */
 @media (max-width: 599px) {
