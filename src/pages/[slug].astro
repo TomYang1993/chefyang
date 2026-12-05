@@ -22,6 +22,12 @@ const cat = CATEGORIES[d.category];
 const total = d.prepMinutes + d.cookMinutes;
 
 const ingredients = d.ingredients.map(parseIngredient);
+// Step photos: public/images/<slug>/step-N.jpg matches method step N. Any step may have none.
+const stepImg = (i: number) => {
+  const src = `/images/${recipe.id}/step-${i + 1}.jpg`;
+  return fs.existsSync(path.join(process.cwd(), 'public', src)) ? src : null;
+};
+const stepImgs = d.steps.map((_, i) => stepImg(i));
 
 const schema = {
   '@context': 'https://schema.org',
@@ -40,7 +46,7 @@ const schema = {
   keywords: d.keywords.join(', '),
   nutrition: { '@type': 'NutritionInformation', calories: `${d.calories} calories` },
   recipeIngredient: d.ingredients,
-  recipeInstructions: d.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s, url: `${url}#step-${i + 1}` })),
+  recipeInstructions: d.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s, url: `${url}#step-${i + 1}`, ...(stepImgs[i] ? { image: new URL(stepImgs[i]!, SITE.url).href } : {}) })),
 };
 const pinHref = `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&media=${encodeURIComponent(imgUrl)}&description=${encodeURIComponent(d.pins[0]?.title ?? d.title)}`;
 const all = (await getCollection('recipes')).filter((r) => r.id !== recipe.id);
@@ -106,7 +112,14 @@ const related = [...all.filter((r) => r.data.category === d.category), ...all.fi
           <p>Tap a step when it's done.</p>
         </div>
         <ol class="steps">
-          {d.steps.map((s, i) => <li id={`step-${i + 1}`}>{s}</li>)}
+          {d.steps.map((s, i) => (
+            <li id={`step-${i + 1}`} class={stepImgs[i] ? 'has-photo' : undefined}>
+              <div>
+                <p>{s}</p>
+                {stepImgs[i] && <figure class="step-photo"><img src={stepImgs[i]} alt={`Step ${i + 1}: ${s.split(/[.,]/)[0]}`} width="1536" height="1024" loading="lazy" decoding="async" /></figure>}
+              </div>
+            </li>
+          ))}
         </ol>
         {d.notes.length > 0 && <div class="tips"><h3>Good to know</h3><ul>{d.notes.map((n) => <li>{n}</li>)}</ul></div>}
         <div class="prose"><Content /></div>
