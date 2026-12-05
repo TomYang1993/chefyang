@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
@@ -13,6 +15,7 @@ const { recipe } = Astro.props;
 const d = recipe.data;
 const { Content } = await render(recipe);
 const url = new URL(`/${recipe.id}/`, SITE.url).href;
+const hasHero = fs.existsSync(path.join(process.cwd(), 'public', d.image.src));
 const imgUrl = new URL(d.image.src, SITE.url).href;
 const iso = (m: number) => `PT${m}M`;
 const cat = CATEGORIES[d.category];
@@ -43,7 +46,7 @@ const pinHref = `https://www.pinterest.com/pin/create/button/?url=${encodeURICom
 const all = (await getCollection('recipes')).filter((r) => r.id !== recipe.id);
 const related = [...all.filter((r) => r.data.category === d.category), ...all.filter((r) => r.data.category !== d.category)].slice(0, 3);
 ---
-<Base title={d.title} description={d.description} image={d.image.src} type="article">
+<Base title={d.title} description={d.description} image={`/images/${recipe.id}/og.jpg`} imageAlt={hasHero ? d.image.alt : d.title} type="article">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
   <div class="wrap">
     <header class="post-head">
