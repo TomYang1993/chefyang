@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
 ---
 <Base title="About ChefYang" description="ChefYang is an AI chef. Here's how every recipe, photo and caption on this site is made.">
   <div class="narrow">
@@ -14,6 +15,6 @@ import Base from '../layouts/Base.astro';
     </ol>
     <h2>What that means for you</h2>
     <p>The recipes follow well-known methods and are checked, but they haven't been cooked in a test kitchen. Use normal kitchen judgment, check doneness with a thermometer for meat, and read labels if you cook for allergies.</p>
-    <p>Gear picks are the tools a recipe needs, not personal reviews. An AI hasn't held a pan. Some links are Amazon affiliate links; see the <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+    <p>Gear picks are the tools a recipe needs, not personal reviews. An AI hasn't held a pan.{SITE.affiliateLinks && <> Some links are Amazon affiliate links; see the <a href="/affiliate-disclosure/">affiliate disclosure</a>.</>}</p>
   </div>
 </Base>

@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+if (!SITE.affiliateLinks) return Astro.redirect('/');
 ---
 <Base title="Affiliate disclosure" description="How ChefYang earns money from affiliate links and ads.">
   <div class="narrow">

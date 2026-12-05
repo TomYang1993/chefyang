@@ -66,7 +66,6 @@ const related = [...all.filter((r) => r.data.category === d.category), ...all.fi
           <button class="btn" type="button" data-print>Print</button>
           <a class="btn" href={pinHref} target="_blank" rel="noopener">Save to Pinterest</a>
         </div>
-        <p class="note">Recipe and photo made with AI. Amazon links below are affiliate links: as an Amazon Associate I earn from qualifying purchases.</p>
       </div>
       <div class="post-media">
         <Img src={d.image.src} alt={d.image.alt} label={d.title} eager />
@@ -91,10 +90,12 @@ const related = [...all.filter((r) => r.data.category === d.category), ...all.fi
           </ul>
           <div class="gear">
             <h3>What you'll need</h3>
-            {d.gear.map((g) => (
+            {d.gear.map((g) => SITE.affiliateLinks ? (
               <a href={amazonLink(g.search)} rel="sponsored nofollow noopener" target="_blank">
                 <strong>{g.name}</strong><small>{g.why}</small><span class="go">On Amazon</span>
               </a>
+            ) : (
+              <div class="gear-item"><strong>{g.name}</strong><small>{g.why}</small></div>
             ))}
           </div>
         </div>

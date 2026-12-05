@@ -20,7 +20,7 @@ const utm = '?utm_source=instagram&utm_medium=social&utm_campaign=bio';
     {recipes.map((r) => <a class="btn" href={`/${r.id}/${utm}`}>{r.data.title}</a>)}
     <a class="btn" href={`/${utm}`}>All recipes</a>
     <a class="btn" href={SITE.pinterest}>Pinterest</a>
-    <small>As an Amazon Associate I earn from qualifying purchases.</small>
+    {SITE.affiliateLinks && <small>As an Amazon Associate I earn from qualifying purchases.</small>}
   </div>
 </body>
 </html>

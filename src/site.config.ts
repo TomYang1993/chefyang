@@ -7,6 +7,8 @@ export const SITE = {
     'Quick, cookable recipes written and photographed by an AI chef. An open experiment in how far AI can go in the kitchen.',
   // Replace with your Amazon Associates tracking ID after you are approved to apply.
   amazonTag: 'chefyang-20',
+  // Off until the Amazon Associates account is approved. Set to true to show Amazon links and disclosures.
+  affiliateLinks: false,
   pinterest: 'https://www.pinterest.com/chefyangfun/',
   instagram: 'https://www.instagram.com/chefyang.fun/',
 };

@@ -65,7 +65,7 @@ const fullTitle = title === SITE.name ? `${SITE.name} | ${SITE.tagline}` : `${ti
         </a>
       </nav>
       <a href="/" class="big" aria-label="ChefYang home">ChefYang</a>
-      <small>© {new Date().getFullYear()} ChefYang · <a href="/about/">About</a> · <a href="/affiliate-disclosure/">Affiliate disclosure</a> · <a href="/privacy/">Privacy</a></small>
+      <small>© {new Date().getFullYear()} ChefYang · <a href="/about/">About</a>{SITE.affiliateLinks && <> · <a href="/affiliate-disclosure/">Affiliate disclosure</a></>} · <a href="/privacy/">Privacy</a></small>
     </div>
   </footer>
 </body>
