@@ -16,7 +16,9 @@ const groups = [...days].map(([day, list]) => ({
   day,
   tiles: list.map((r) => {
     const mins = r.data.prepMinutes + r.data.cookMinutes;
-    const src = r.data.image.src;
+    // Tiles are ~140px squares: use the 480px thumb from `npm run pins` when it exists, not the 1000x1500 hero.
+    const thumb = `/images/${r.id}/thumb.jpg`;
+    const src = imageExists(thumb) ? thumb : r.data.image.src;
     const has = imageExists(src);
     return {
       r, mins, has, src,
@@ -35,7 +37,7 @@ const groups = [...days].map(([day, list]) => ({
           <a class="card" href={`/${t.r.id}/`} data-cat={t.r.data.category} data-mins={t.mins} data-text={t.text}
              aria-label={`${t.r.data.title}, ${t.mins} minutes`}>
             {t.has
-              ? <img src={t.src} alt={t.r.data.image.alt} width="600" height="600" loading="lazy" decoding="async" />
+              ? <img src={t.src} alt={t.r.data.image.alt} width="480" height="480" loading="lazy" decoding="async" />
               : <span class="tile-ph" style={`--bg:${t.bg}`} aria-hidden="true">{t.r.data.title}</span>}
             <span class="dur" aria-hidden="true">{t.mins} min</span>
             <span class="cap" aria-hidden="true">{t.r.data.title}</span>

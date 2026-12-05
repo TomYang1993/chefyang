@@ -1,5 +1,5 @@
 // From each recipe's hero.jpg, make 3 Pinterest pins (1000x1500, text overlay) and an Instagram 1080x1350 crop.
-// Output: public/images/<slug>/pin-1.jpg, pin-2.jpg, pin-3.jpg, ig.jpg
+// Output: public/images/<slug>/pin-1.jpg, pin-2.jpg, pin-3.jpg, ig.jpg, thumb.jpg (480x480 square for the recipe tiles)
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -52,6 +52,7 @@ for (const r of loadRecipes()) {
     await sharp(base).composite([{ input: overlay(p.overlay, styles[i]) }]).jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(dir, `pin-${i + 1}.jpg`));
   }
   await sharp(hero).resize(1080, 1350, { fit: 'cover', position: 'attention' }).jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(dir, 'ig.jpg'));
+  await sharp(hero).resize(480, 480, { fit: 'cover', position: 'attention' }).jpeg({ quality: 78, mozjpeg: true }).toFile(path.join(dir, 'thumb.jpg'));
   // Re-save the hero compressed for the web.
   const web = await sharp(hero).resize(W, H, { fit: 'cover', position: 'attention' }).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
   fs.writeFileSync(hero, web);

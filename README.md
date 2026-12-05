@@ -9,7 +9,7 @@ An AI-made recipe site for chefyang.fun. Static Astro site, hosted on Cloudflare
 | `npm install` | Install once |
 | `npm run dev` | Local preview at http://localhost:4321 |
 | `npm run images:list` | Rewrite `IMAGES.md`: which hero images are still needed, with prompts |
-| `npm run pins` | From each `hero.jpg`, make 3 Pinterest pins + an Instagram 4:5 crop |
+| `npm run pins` | From each `hero.jpg`, make 3 Pinterest pins, an Instagram 4:5 crop, a square tile thumbnail and the share card |
 | `npm run build` | Build the site into `dist/` |
 
 ## Adding a recipe
