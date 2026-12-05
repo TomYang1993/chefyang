@@ -6,8 +6,17 @@ import RecipeMagazine from '../components/RecipeMagazine.astro';
 import { toShowcase } from '../utils/showcase';
 import { SITE } from '../site.config';
 const recipes = (await getCollection('recipes')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+// Tells Google the site's name (shown above results) and links the social profiles to it.
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`, description: SITE.description, publisher: { '@id': `${SITE.url}/#org` } },
+    { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: `${SITE.url}/`, logo: `${SITE.url}/og-default.jpg`, sameAs: [SITE.pinterest, SITE.instagram] },
+  ],
+};
 ---
 <Base title={SITE.name} description={SITE.description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(siteSchema)} />
   <div class="wrap">
     <section class="covers-head">
       <h1 class="rise">This week's covers</h1>
