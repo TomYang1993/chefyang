@@ -1,30 +1,42 @@
-# ChefYang
+# ChefYang.fun
 
-An AI-made recipe site for chefyang.fun. Static Astro site, hosted on Cloudflare Pages.
+Tom Yang’s personal projects. Cloudflare serves the static site from `public/` and
+runs `src/worker.mjs` for SmartDock feedback. No frontend build or runtime
+dependencies are required. The homepage uses Josh Puckett’s Allo variable font,
+distributed with its [SIL Open Font License](public/fonts/allo/OFL.txt).
 
-## Everyday commands
+## Preview and verify
 
-| Command | What it does |
-| --- | --- |
-| `npm install` | Install once |
-| `npm run dev` | Local preview at http://localhost:4321 |
-| `npm run images:list` | Rewrite `IMAGES.md`: which hero images are still needed, with prompts |
-| `npm run pins` | From each `hero.jpg`, make 3 Pinterest pins + an Instagram 4:5 crop |
-| `npm run build` | Build the site into `dist/` |
+Use Node 24 and Wrangler 4. Local D1 data stays under the ignored .wrangler directory.
 
-## Adding a recipe
+```sh
+npm test
+npx wrangler d1 migrations apply smartdock-feedback --local
+npm run dev
+```
 
-1. Add `src/content/recipes/<slug>.md` (copy an existing one; the frontmatter is checked at build time).
-2. Generate the hero image from its `image.prompt` and save it as `public/images/<slug>/hero.jpg` (2:3, at least 1000 x 1500).
-3. Run `npm run pins`, then commit and push. Cloudflare Pages rebuilds automatically.
+## Feedback
 
-## Settings
+`POST /api/smartdock/feedback` saves a private message with an optional reply address.
+There is no notification email or public read endpoint. The Worker uses the IP for
+rate limiting and excludes it from D1. Treat message contents as untrusted text.
 
-`src/site.config.ts` holds the Amazon tracking ID (`amazonTag`, a placeholder until Associates approves you), social links and categories.
+Read the feedback table in Cloudflare D1 or use the authenticated CLI.
 
-## Deploy (Cloudflare Pages, one time)
+```sh
+npx wrangler d1 execute smartdock-feedback --remote --command "SELECT id, created_at, message, reply_email FROM feedback ORDER BY id DESC LIMIT 50"
+```
 
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick `TomYang1993/chefyang`.
-2. Framework preset: Astro. Build command `npm run build`, output directory `dist`.
-3. After the first deploy: the project → Custom domains → add `chefyang.fun` (and `www.chefyang.fun`).
-4. Cloudflare shows the DNS records to use. Either move the domain's nameservers to Cloudflare in Hostinger (hPanel → Domains → chefyang.fun → DNS / Nameservers), or add the CNAME record it gives you in Hostinger's DNS editor.
+## Publish
+
+Apply new migrations with `npx wrangler d1 migrations apply smartdock-feedback --remote`
+before deploying the chefyang Worker with `npm run deploy`. Keep the chefyang.fun
+custom domain attached to the Worker.
+
+## SmartDock releases
+
+Keep the pinned DMG links in `public/smartdock/index.html` aligned with the release
+and update `public/smartdock/appcast.xml` with the signed Sparkle feed. GitHub Releases
+hosts the actual DMG and ZIP files, including prereleases. Publish those first.
+Older apps still check the original GitHub Pages appcast, so publish the same signed
+entries in TomYang1993/smartdock. Only its landing page redirects here.

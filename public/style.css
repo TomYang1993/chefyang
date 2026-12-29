@@ -1,0 +1,90 @@
+@font-face {
+  font-family: Allo;
+  src: url(/fonts/allo/AlloVariable.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+body {
+  width: min(90%, 1180px); margin: auto;
+  font: 450 1.125rem/1.35 Allo, system-ui, sans-serif;
+  color: #17151b; background: #fffefa;
+  font-variation-settings: 'ROND' 75;
+}
+a { color: inherit; text-decoration: none }
+button { padding: 0; font: inherit; border: none; color: inherit; cursor: pointer }
+:focus-visible { outline: 4px solid #205bff; outline-offset: 6px }
+header,footer,.line,section,h2,#remix { display: flex; align-items: center; justify-content: space-between }
+header { padding-top: clamp(1.4rem, 3.4vw, 3.5rem) }
+.brand { font-size: clamp(1.55rem, 3vw, 2rem); font-weight: 850; letter-spacing: -.026em }
+.brand span { color: #ff4531 }
+#remix[hidden] { display: none }
+#remix { gap: .5em; font-weight: 580; font-size: 1rem; background: #17151b; color: white; padding: .8em 1.25em; border-radius: 2em }
+#remix:hover { background: #6241df }
+#remix:active { transform: scale(.96) }
+main { container-type: inline-size }
+h1 { margin: 5.4cqw 0 6cqw; font-size: 15.7cqw; letter-spacing: -.003em; line-height: .92; font-variation-settings: 'ROND' 100; user-select: none; cursor: pointer }
+.line { white-space: nowrap; align-items: center; height: .94em }
+.line:nth-child(2) { font-size: .88em }
+.line:nth-child(3) { font-size: .93em; margin-top: .04em }
+.word,.star { color: var(--ink); font-weight: var(--w,800) }
+.word { display: inline-flex; margin-right: .045em }
+.word span { display: inline-block; transform-origin: 50% 75% }
+.flower { color: #ffca12; width: .86em; transform: rotate(-10deg) }
+.arrow { color: #ff9205; width: 1em; transform: translateY(.095em) rotate(48deg); margin-right: .12em }
+.star { font-size: .85em; transform: rotate(12deg); line-height: 1 }
+section { gap: clamp(1rem, 2.3vw, 2rem); align-items: flex-start }
+.project { flex: 1; min-width: 0 }
+.dock { flex: 1.67 }
+.art { width: 100%; height: 21cqw; border-radius: 1.4rem; display: grid; place-items: center; overflow: hidden; container-type: inline-size }
+h2 { margin: 1rem 0 .25rem; font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 730; line-height: 1.2; letter-spacing: -.02em }
+small { font-size: .9rem; letter-spacing: 0; color: #65626a; font-weight: 500 }
+p { margin: 0; color: #595760; font-size: clamp(1rem, 1.5vw, 1.125rem) }
+footer { margin: 5rem 0 2rem; font-size: 1rem; color: #65626a }
+footer a:hover,.note a { text-decoration: underline }
+.note { max-width: 36rem; padding: 10vh 0 }
+.note h1 { font-size: 3rem; line-height: 1.1; margin: 2rem 0; cursor: auto; user-select: auto }
+.note p { margin-bottom: 1.5rem; line-height: 1.5 }
+
+/* A live miniature Dock. */
+.dock .art { background: #a8dfff }
+.tray { width: 74cqw; height: 24cqw; border-radius: 6cqw; background: #ffffff6e; box-shadow: inset 0 0 0 .32cqw #ffffffb0, 0 2cqw 3cqw #126ed323; display: flex; align-items: center; justify-content: center; gap: 1cqw; transform: rotate(-7deg) }
+.tray img,.usage { width: 22cqw; height: 22cqw; filter: drop-shadow(0 1cqw 1cqw #1235) }
+.tray .app { transform: translateY(-3cqw) scale(1.38) }
+.usage { position: relative; clip-path: inset(9.5% round 4cqw) }
+.usage span { position: absolute; inset: 0; display: grid; place-items: center; color: white; font-size: 5.4cqw; font-weight: 800; text-shadow: 0 .2cqw 1cqw #0006; background: linear-gradient(to top, #00c661bb var(--level,68%), #15153033 0) }
+.dock:hover h2,.dock:focus-visible h2 { color: #235efa }
+
+/* A flipbook and a pocket keyboard. */
+.gif .art { background: #ffd1e7 }
+.frames,.frames::before,.frames::after { display: grid; place-items: center; width: 43cqw; height: 42cqw; border: 1.15cqw solid; border-radius: 7cqw; background: #ff5c39; transform: rotate(9deg) }
+.frames { position: relative; margin-left: 9cqw; box-shadow: .8cqw 1cqw #161522; transform-style: preserve-3d }
+.frames::before,.frames::after { content: ''; position: absolute; box-sizing: border-box; background: #ffbe14; transform: translate3d(-6cqw,1cqw,-1px) rotate(-11deg) }
+.frames::after { background: #fffbf5; transform: translate3d(-12cqw,3cqw,-2px) rotate(-19deg) }
+.face { width: 28cqw; display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: 2cqw 0 }
+.face i { width: 3.2cqw; height: 9cqw; border-radius: 100%; background: #17151b }
+.face b { width: 22cqw; height: 10cqw; border: 2cqw solid; border-top: none; border-radius: 0 0 15cqw 15cqw }
+.midi .art { background: #cfcaff }
+.keys { display: flex; width: 74cqw; height: 39cqw; background: #272338; padding: 2.5cqw; border-radius: 5cqw; gap: .8cqw; transform: rotate(-10deg); box-shadow: 0 2cqw #161322, 0 4cqw 1cqw #7162b24d }
+.keys i { flex: 1; position: relative; background: white; border-radius: 1cqw 1cqw 3cqw 3cqw; box-shadow: inset 0 -2.5cqw #dfdcf3 }
+.keys i:not(:nth-child(3),:last-child)::after { content: ''; position: absolute; right: -3.45cqw; top: -.5cqw; width: 6cqw; height: 21cqw; background: #272338; border-radius: 0 0 2cqw 2cqw; z-index: 1 }
+.keys i.lit { background: var(--color); box-shadow: inset 0 -.8cqw #17151b33 }
+@media (max-width: 760px) {
+  section { flex-wrap: wrap; row-gap: 2rem }
+  .dock { flex-basis: 100% }
+  .art { height: 37cqw; border-radius: 1rem }
+  .dock .art { height: 45cqw }
+  h1 { margin: 12cqw 0 }
+  h2 { margin-top: .7rem }
+  footer { margin-top: 3rem }
+}
+@media (max-width: 500px) {
+  .project:not(.dock) h2 { align-items: flex-start; flex-direction: column-reverse; gap: .25rem }
+  #remix { font-size: .9rem; padding: .7em .9em }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tray,.tray .app,.dock h2 span { transition: transform .45s cubic-bezier(.2,1.6,.4,1) }
+  .dock:is(:hover,:focus-visible) .tray { transform: rotate(2deg) scale(1.09) }
+  .dock:is(:hover,:focus-visible) .tray .app { transform: translateY(-5cqw) scale(1.5) }
+  .dock:is(:hover,:focus-visible) h2 span { transform: translate(3px,-3px) }
+}

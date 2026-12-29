@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>SmartDock</title>
+    <link>https://chefyang.fun/smartdock/appcast.xml</link>
+    <item>
+      <title>SmartDock 0.1.0-beta.5</title>
+      <pubDate>Fri, 25 Dec 2026 04:13:50 GMT</pubDate>
+      <sparkle:version>167</sparkle:version>
+      <sparkle:shortVersionString>0.1.0-beta.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/TomYang1993/smartdock/releases/tag/v0.1.0-beta.5</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/TomYang1993/smartdock/releases/download/v0.1.0-beta.5/SmartDock-0.1.0-beta.5.zip" type="application/octet-stream" sparkle:edSignature="GReCv99skxc+uRsfhV420VwFgJbKZsRCAKkUu85zS48kbcCQZrHAY1FsmCarlG25nPZWGdfHQkkbbhktOmZcCg==" length="7198722"/>
+    </item>
+    <item>
+      <title>SmartDock 0.1.0-beta.4</title>
+      <pubDate>Wed, 09 Dec 2026 18:25:38 GMT</pubDate>
+      <sparkle:version>161</sparkle:version>
+      <sparkle:shortVersionString>0.1.0-beta.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/TomYang1993/smartdock/releases/tag/v0.1.0-beta.4</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/TomYang1993/smartdock/releases/download/v0.1.0-beta.4/SmartDock-0.1.0-beta.4.zip" type="application/octet-stream" sparkle:edSignature="2vV46DAhDlpXaYbXoRpxDU+9ISk8Hars2evKuFkCG1kExv2M9nhsXFU/5+tWx/XXgQ5Z0FUjD/j6ui9/7wxyAg==" length="7197104"/>
+    </item>
+    <item>
+      <title>SmartDock 0.1.0-beta.3</title>
+      <pubDate>Wed, 09 Dec 2026 06:29:36 GMT</pubDate>
+      <sparkle:version>155</sparkle:version>
+      <sparkle:shortVersionString>0.1.0-beta.3</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/TomYang1993/smartdock/releases/tag/v0.1.0-beta.3</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/TomYang1993/smartdock/releases/download/v0.1.0-beta.3/SmartDock-0.1.0-beta.3.zip" type="application/octet-stream" sparkle:edSignature="JS90LJFm1iDaC2ywj/+Uo0jFV+OhrL96na8YU86U/8KUfpJQo01lbO5zXUU3V7cGup/rRcxYtpHtTqTgoaLkCg==" length="7195861"/>
+    </item>
+    <item>
+      <title>SmartDock 0.1.0-beta.2</title>
+      <pubDate>Sun, 06 Dec 2026 06:56:29 GMT</pubDate>
+      <sparkle:version>138</sparkle:version>
+      <sparkle:shortVersionString>0.1.0-beta.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/TomYang1993/smartdock/releases/tag/v0.1.0-beta.2</sparkle:releaseNotesLink>
+      <enclosure url="https://github.com/TomYang1993/smartdock/releases/download/v0.1.0-beta.2/SmartDock-0.1.0-beta.2.zip" type="application/octet-stream" sparkle:edSignature="ZbYY0yJbORXFS9q4OF/ijLuEWYauHzkdxrMg0c7YfFjHkoFMMrM3fIyVFMPWhmLWH4fezZ77Eve0DSX26RpZCA==" length="6563840"/>
+    </item>
+  </channel>
+</rss>

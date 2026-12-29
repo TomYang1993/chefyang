@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ChefYang.fun — Tom Yang’s side projects</title>
+  <meta name="description" content="Tom Yang’s playground for Mac apps, tiny tools and playful experiments. Try SmartDock or play with the sketches.">
+  <link rel="canonical" href="https://chefyang.fun/">
+  <meta property="og:title" content="ChefYang.fun">
+  <meta property="og:description" content="Things Tom Yang makes for fun.">
+  <meta property="og:url" content="https://chefyang.fun/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/allo/AlloVariable.woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/play.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">ChefYang<span>.fun</span></a>
+    <button id="remix" hidden>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1.2 4.5-3.5M14 9c1-2 2.5-3 4-3h3m-3-3 3 3-3 3"/>
+      </svg>Remix
+    </button>
+  </header>
+  <main>
+    <h1 aria-label="Hi! I’m Tom. I make things just for fun.">
+      <span class="line" aria-hidden="true">
+        <span class="word" style="--ink:#ff3930;--w:875">Hi!</span>
+        <svg class="flower" viewBox="0 0 100 100" fill="currentColor">
+          <path d="M50 16C65-8 91 8 81 29c25-1 25 36 1 36 12 23-15 37-32 19-17 20-45 4-32-19-25 1-25-36 1-36C8 6 36-6 50 16Z"/>
+          <g id="eyes" fill="#14121c"><ellipse cx="39" cy="42" rx="4" ry="9"/><ellipse cx="61" cy="42" rx="4" ry="9"/></g>
+          <path d="M34 59Q50 77 66 59" stroke="#14121c" stroke-width="5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span class="word" style="--ink:#00b8a1;--w:420">I’m</span>
+        <span class="word" style="--ink:#2467ff;--w:850">Tom.</span>
+      </span>
+      <span class="line" aria-hidden="true">
+        <span class="word" style="--ink:#ff8c00;--w:600">I</span>
+        <span class="word" style="--ink:#ff4286;--w:760">make</span>
+        <span class="star" style="--ink:#7956ff">✦</span>
+        <span class="word" style="--ink:#08ac5f;--w:350">things</span>
+      </span>
+      <span class="line" aria-hidden="true">
+        <span class="word" style="--ink:#7656ff;--w:500">just</span>
+        <span class="word" style="--ink:#009df0;--w:305">for</span>
+        <span class="word" style="--ink:#ff4934;--w:900">fun.</span>
+        <svg class="arrow" viewBox="0 0 150 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 38C71 102 115 4 66 11C26 18 115 90 138 60M109 51L140 59L123 87"/>
+        </svg>
+      </span>
+    </h1>
+
+    <section aria-label="Projects">
+      <a href="/smartdock/" class="project dock">
+        <div class="art" aria-hidden="true">
+          <div class="tray">
+            <img src="/smartdock/apps/safari.png" alt="">
+            <img src="/smartdock/icon.png" class="app" alt="">
+            <div class="usage"><img src="/smartdock/apps/claude.png" alt=""><span>72%</span></div>
+          </div>
+        </div>
+        <h2>SmartDock <span>↗</span></h2>
+        <p>Live usage meters on your Mac’s Dock icons.</p>
+      </a>
+      <div class="project gif">
+        <button class="art" aria-label="Play the GIF maker sketch">
+          <span class="frames" aria-hidden="true">
+            <span class="face"><i></i><i></i><b></b></span>
+          </span>
+        </button>
+        <h2>GIF maker <small>Idea</small></h2>
+        <p>Turn a clip into a loop.</p>
+      </div>
+      <div class="project midi">
+        <button class="art" aria-label="Light up the mini MIDI keyboard sketch">
+          <span class="keys" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </span>
+        </button>
+        <h2>Mini MIDI <small>Idea</small></h2>
+        <p>A keyboard in your browser.</p>
+      </div>
+    </section>
+  </main>
+  <footer><span>© Tom Yang</span><a href="/privacy/">Privacy</a></footer>
+</body>
+</html>

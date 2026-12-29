@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartDock: live info on your Mac's Dock icons</title>
+<meta name="description" content="Never hit an AI limit by surprise. SmartDock shows how much Claude, Codex and Grok have left, right on their Dock icons, plus storage, CPU and memory for the rest.">
+<link rel="canonical" href="https://chefyang.fun/smartdock/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SmartDock">
+<meta property="og:description" content="Never hit an AI limit by surprise. See how much Claude, Codex and Grok have left, right on their Dock icons.">
+<meta property="og:url" content="https://chefyang.fun/smartdock/">
+<meta property="og:image" content="https://chefyang.fun/smartdock/icon.png?v=2">
+<meta name="theme-color" content="#0b1530">
+<link rel="icon" href="icon.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="icon.png?v=2">
+<style>
+/* Hallmark · macrostructure: Product Walkthrough (left-led hero, use-case card grid, spec close)
+ * genre: modern-minimal (Apple product page) · theme: custom "night glass, matches the app icon"
+ * paper oklch(19% 0.06 265) · accent: the app's own status colours, used only inside icon demos
+ * display + body: SF Pro (system) on purpose: the page should read like the Mac it runs on
+ * nav: Features, Feedback, Download · footer: project index and social profile · enrichment: real app icons + CSS demos, clip slots
+ * pre-emit critique: P4 H4 E4 S5 R4 V4 */
+:root {
+  /* surfaces */
+  --color-paper:      oklch(19% 0.06 265);
+  --color-bloom-1:    oklch(38% 0.12 265);
+  --color-bloom-2:    oklch(42% 0.08 220);
+  --color-ink:        oklch(97% 0.01 265);
+  --color-ink-2:      oklch(97% 0.01 265 / 0.70);
+  --color-ink-3:      oklch(97% 0.01 265 / 0.50);
+  --color-rule:       oklch(97% 0.01 265 / 0.12);
+  --color-glass:      oklch(100% 0 0 / 0.06);
+  --color-glass-edge: oklch(100% 0 0 / 0.15);
+  --color-glass-hi:   oklch(100% 0 0 / 0.12);
+  --color-dock:       oklch(100% 0 0 / 0.14);
+  --color-dock-edge:  oklch(100% 0 0 / 0.22);
+  --color-well:       oklch(0% 0 0 / 0.18);
+  --color-shade:      oklch(0% 0 0 / 0.30);
+  --color-shade-deep: oklch(0% 0 0 / 0.45);
+  --color-focus:      oklch(88% 0.12 85);
+  /* the app's own status colours (Apple system colours) */
+  --color-green:  oklch(73% 0.19 148);
+  --color-red:    oklch(66% 0.22 27);
+  --color-grey:   oklch(84% 0.01 265);
+  --color-blue:   oklch(62% 0.20 255);
+  --color-purple: oklch(65% 0.22 310);
+  --color-white:  oklch(100% 0 0);
+  --color-track:  oklch(100% 0 0 / 0.15);
+
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-body:    -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-md: 1.1875rem;
+  --text-lg: 1.375rem;
+  --text-xl: clamp(1.75rem, 3.6vw, 2.75rem);
+  --text-display: clamp(2.5rem, 6vw, 4.75rem);
+
+  --space-2xs: 0.25rem; --space-xs: 0.5rem; --space-sm: 0.75rem; --space-md: 1rem;
+  --space-lg: 1.5rem; --space-xl: 2.5rem; --space-2xl: 4rem; --space-3xl: 6rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --radius: 1.375rem;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --dur-short: 200ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--color-paper); color: var(--color-ink); -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body {
+  margin: 0; overflow-x: clip;
+  font: var(--text-base)/1.55 var(--font-body);
+  background:
+    radial-gradient(70rem 44rem at 10% -10%, var(--color-bloom-1), transparent 60%),
+    radial-gradient(56rem 38rem at 100% 25%, var(--color-bloom-2), transparent 60%),
+    var(--color-paper);
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.025em; line-height: 1.06; margin: 0; overflow-wrap: anywhere; min-width: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.wrap { max-width: 70rem; margin: 0 auto; padding-inline: var(--gutter); }
+
+/* nav */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-md) var(--gutter); max-width: 70rem; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: var(--space-xs); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.brand img { width: 2rem; height: 2rem; }
+.nav__links { display: flex; gap: var(--space-lg); align-items: center; font-size: var(--text-sm); color: var(--color-ink-2); }
+.nav__links .btn { gap: .25rem; }
+.nav__links a { text-decoration: none; white-space: nowrap; }
+.nav__feedback {
+  background: none; border: 0; padding: 0; min-height: 2.75rem;
+  font: inherit; color: inherit; cursor: pointer;
+}
+.nav__links a:not(.btn):hover, .nav__feedback:hover { color: var(--color-ink); }
+
+/* button */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--space-xs); white-space: nowrap;
+  min-height: 2.75rem; padding: 0 var(--space-lg); border-radius: 999px;
+  background: var(--color-ink); color: var(--color-paper); font-weight: 600; text-decoration: none;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn--sm { min-height: 2.25rem; padding: 0 var(--space-md); font-size: var(--text-sm); }
+.btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; transform: none; }
+.btn small { font-weight: 500; opacity: .7; }
+
+/* Feedback */
+.feedback {
+  width: min(28rem, 100% - 2rem); padding: var(--space-lg);
+  background: linear-gradient(145deg, var(--color-bloom-1), var(--color-paper) 85%);
+  color: var(--color-ink); border: 1px solid var(--color-glass-edge); border-radius: var(--radius);
+  box-shadow: 0 1.5rem 5rem var(--color-shade-deep);
+}
+.feedback::backdrop { background: var(--color-shade-deep); backdrop-filter: blur(8px); }
+.feedback__header, .feedback__actions { display: flex; align-items: center; gap: var(--space-sm); }
+.feedback__header h2 { font-size: var(--text-lg); }
+.feedback__close {
+  margin-left: auto; padding: .5rem; display: grid; cursor: pointer; border: none;
+  border-radius: 50%; background: var(--color-glass); color: var(--color-ink-2);
+}
+.feedback__close:hover { background: var(--color-glass-hi); color: var(--color-ink); }
+.feedback textarea, .feedback input {
+  display: block; width: 100%; margin: var(--space-md) 0; padding: var(--space-sm);
+  font: 1rem/1.5 var(--font-body); color: inherit; background: var(--color-well);
+  border: 1px solid var(--color-glass-edge); border-radius: .75rem;
+}
+.feedback textarea { min-height: 7rem; resize: vertical; }
+.feedback label { display: block; font-size: var(--text-sm); }
+.feedback input { margin-top: var(--space-xs); padding-block: var(--space-xs); }
+.feedback textarea::placeholder, .feedback input::placeholder, .feedback__actions, .feedback label span { color: var(--color-ink-2); }
+.feedback__actions { justify-content: space-between; font-size: var(--text-sm); }
+.feedback .btn { border: none; font-family: inherit; cursor: pointer; }
+.feedback .btn:disabled { opacity: .65; cursor: wait; }
+.feedback [role="alert"]:not(:empty) { margin-bottom: var(--space-md); color: var(--color-focus); font-size: var(--text-sm); }
+.feedback [role="status"]:not(:empty) { margin-top: var(--space-md); }
+
+/* Hero and the two Dock recordings */
+.hero {
+  display: grid; gap: var(--space-xl); align-items: center;
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+}
+.hero__copy { display: grid; gap: var(--space-lg); justify-items: start; }
+.hero h1 { font-size: var(--text-display); }
+.hero__sub { font-size: var(--text-md); color: var(--color-ink-2); max-width: 44ch; }
+.meta { font-size: var(--text-sm); color: var(--color-ink-3); }
+.hero__copy .meta { margin-top: calc(-1 * var(--space-sm)); text-wrap: balance; color: var(--color-ink-2); }
+.films [role="status"]:not(:empty) { text-align: center; margin-top: var(--space-sm); color: var(--color-ink-2); }
+@media (min-width: 60rem) {
+  .hero { grid-template-columns: 2fr 3fr; }
+  .hero h1 { font-size: clamp(3rem, 5vw, 3.5rem); }
+}
+.films { margin: 0; min-width: 0; }
+.films__screen {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: var(--radius); background: var(--color-bloom-1);
+  box-shadow: 0 1.25rem 3rem var(--color-shade);
+}
+.films__screen::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  border: 1px solid var(--color-glass-edge); border-radius: inherit;
+}
+.films video { display: block; width: 100%; height: 100%; }
+.films video + video { position: absolute; inset: 0; opacity: 0; }
+.films video + video[aria-hidden="false"] { opacity: 1; }
+.films__controls { display: flex; align-items: center; justify-content: center; gap: var(--space-sm); margin-top: var(--space-md); }
+.films__controls[hidden] { display: none; }
+.films__modes, .films__icon { background: var(--color-glass); border: 1px solid var(--color-glass-edge); border-radius: 999px; }
+.films__modes { display: flex; padding: 3px; }
+.films button {
+  display: grid; place-items: center; cursor: pointer; color: var(--color-ink);
+  font: 600 var(--text-sm)/1.25 var(--font-body); border-radius: 999px;
+}
+.films__modes button { border: 0; background: transparent; min-height: 2.25rem; padding: 0 clamp(.6rem, 2vw, 1rem); }
+.films button:hover { background: var(--color-glass-hi); }
+.films button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.films__icon { width: 2.75rem; height: 2.75rem; padding: 0; flex: none; }
+.films__icon svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.films__icon[aria-label="Play demos"] .pause, .films__icon[aria-label="Pause demos"] .play { display: none; }
+.films:fullscreen { display: grid; align-content: center; justify-items: center; background: black; }
+.films:fullscreen .films__screen { width: min(100%, (100dvh - 5rem) * 16 / 9); border-radius: 0; }
+@media (max-width: 24rem) {
+  .films__controls { gap: .3rem; }
+  .films__modes button { padding: 0 .3rem; font-size: .8125rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .films video + video { transition: opacity 450ms ease-in-out; }
+  .films button { transition: background-color var(--dur-short), color var(--dur-short); }
+}
+
+/* glass + clip slots: each slot shows its CSS demo until its clip in media/ loads */
+.glass {
+  background: var(--color-glass); border: 1px solid var(--color-glass-edge); border-radius: var(--radius);
+  backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow: inset 0 1px 0 var(--color-glass-hi), 0 1.75rem 3.5rem var(--color-shade);
+}
+.slot { position: relative; overflow: hidden; display: grid; place-items: center; margin: 0; }
+.slot--wide { aspect-ratio: 16 / 9; }
+.slot--square { aspect-ratio: 1; }
+.slot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 600ms var(--ease-out); }
+.slot.ready video { opacity: 1; }
+.slot.ready .demo { visibility: hidden; }
+
+/* demo Dock */
+.dock {
+  display: flex; align-items: flex-end; gap: clamp(.5rem, 1.6vw, .875rem);
+  padding: clamp(.5rem, 1.4vw, .75rem); border-radius: clamp(1rem, 2.4vw, 1.5rem);
+  background: var(--color-dock); border: 1px solid var(--color-dock-edge);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+}
+.slot--wide .demo { align-self: end; margin-bottom: 7%; }
+
+/* demo icon: the real icon, with fill and rings masked by its own shape */
+@property --p { syntax: "<integer>"; inherits: true; initial-value: 50; }
+@property --c { syntax: "<color>"; inherits: true; initial-value: transparent; }
+.ico { --s: clamp(3rem, 8.5vw, 6rem); position: relative; width: var(--s); height: var(--s); flex: none; }
+.ico > img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 .375rem .625rem var(--color-shade)); }
+.ico--lg { --s: clamp(8.5rem, 22vw, 11rem); }
+.ico--sm { --s: 2.75rem; }
+.ico.lifted { transform: translateY(-12%) scale(1.15); }
+.fill, .rings { -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; }
+/* macOS icon art sits in the middle ~80% of its canvas */
+.fill {
+  --tone: var(--color-green);
+  --h: calc(10% + var(--p) * .8%);
+  --tint: color-mix(in oklch, var(--tone) 60%, transparent);
+  --edge: color-mix(in oklch, var(--color-white) 70%, var(--tone));
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, var(--tint) 0 var(--h), var(--edge) var(--h) calc(var(--h) + 2px), transparent calc(var(--h) + 2px));
+}
+.drain .fill { --tone: var(--c); }
+.fill--low { --tone: var(--color-red); }
+.fill--drive { --tone: var(--color-grey); }
+.num {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font: 700 calc(var(--s) * .24) / 1 var(--font-display); letter-spacing: -.02em; color: var(--color-white);
+  text-shadow: 0 1px 4px var(--color-shade-deep); font-variant-numeric: tabular-nums;
+}
+.rings { position: absolute; inset: 0; display: grid; place-items: center; background: var(--color-shade-deep); }
+.rings svg { width: 78%; height: 78%; transform: rotate(-90deg); }
+.rings circle { fill: none; stroke-linecap: round; }
+.rings .t { stroke: var(--color-track); }
+@property --cpu { syntax: "<integer>"; inherits: true; initial-value: 34; }
+@property --mem { syntax: "<integer>"; inherits: true; initial-value: 52; }
+.rings .cpu { stroke: var(--color-blue); stroke-dasharray: calc(var(--cpu) * 1px) 100px; }
+.rings .mem { stroke: var(--color-purple); stroke-dasharray: calc(var(--mem) * 1px) 100px; }
+.drain { --c: var(--color-green); }
+/* Image cover: a picture rises over the icon as usage is spent (top inset = % left) */
+.pic { position: absolute; inset: 0; background: var(--pic) center / 100% 100% no-repeat; clip-path: inset(calc(var(--p) * 1%) 0 0 0);
+  -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; }
+.cover .num > *, .cover .num::after { padding: .1em .3em; border-radius: .3em; background: color-mix(in oklch, var(--c) 30%, var(--color-shade-deep)); }
+@media (prefers-reduced-motion: no-preference) {
+  /* linear so the red switch lands exactly at 20% (78 -> 16: 20 is at 93.5%) */
+  .drain { animation: drain 7s linear infinite alternate; }
+  @keyframes drain {
+    0% { --p: 78; --c: var(--color-green); } 93.5% { --c: var(--color-green); }
+    93.6% { --c: var(--color-red); } 100% { --p: 16; --c: var(--color-red); }
+  }
+  .rise { animation: rise 9s ease-in-out infinite alternate; }
+  @keyframes rise { from { --p: 52; } to { --p: 86; } }
+  .busy { animation: busy 5s ease-in-out infinite alternate; }
+  @keyframes busy {
+    0% { --cpu: 18; --mem: 44; } 35% { --cpu: 71; --mem: 48; }
+    70% { --cpu: 39; --mem: 57; } 100% { --cpu: 84; --mem: 52; }
+  }
+  :is(.drain, .rise, .busy) .num span { display: none; }
+  :is(.drain, .rise) .num::after { counter-reset: p var(--p); content: counter(p) "%"; font-size: calc(var(--s) * .24); }
+  .busy .num::after { counter-reset: n max(var(--cpu), var(--mem)); content: counter(n); font-size: calc(var(--s) * .24); }
+}
+
+/* sections: hairline between, never equal blank gaps only */
+section { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--color-rule); }
+.h2 { font-size: var(--text-xl); }
+.lede { color: var(--color-ink-2); font-size: var(--text-md); max-width: 48ch; margin-top: var(--space-md); }
+
+/* LED panel: the app's dot-matrix AI-usage look, drawn on a canvas over the real icon */
+.led { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* use cases: one grid, any number of cards */
+.cases { list-style: none; padding: 0; margin: var(--space-2xl) 0 0; display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+.case { padding: var(--space-sm) var(--space-sm) var(--space-lg); }
+.case__slot { aspect-ratio: 4 / 3; border-radius: calc(var(--radius) - .5rem); background: var(--color-well); }
+.case .ico--lg { --s: clamp(7.5rem, 15vw, 9.5rem); }
+.case h3 { font-size: var(--text-lg); margin: var(--space-lg) var(--space-sm) 0; }
+.case p { color: var(--color-ink-2); margin: var(--space-xs) var(--space-sm) 0; }
+.case .key { font-size: var(--text-sm); margin-top: var(--space-sm); }
+.key { display: flex; gap: var(--space-md); flex-wrap: wrap; color: var(--color-ink-2); }
+.key span { display: inline-flex; align-items: center; gap: var(--space-2xs); }
+.key span::before { content: ""; width: .625rem; height: .625rem; border-radius: 50%; background: var(--k); }
+
+/* supported apps: a slow endless row; the list is doubled so the loop is seamless */
+.apps-sec { padding-bottom: var(--space-xl); }
+.marquee { overflow: hidden; padding-bottom: clamp(3.5rem, 8vw, 6rem);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+          mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee__track { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(1.5rem, 4vw, 3rem); width: max-content; }
+.marquee li { display: grid; justify-items: center; gap: var(--space-2xs); width: 6.5rem; text-align: center; }
+.marquee img { width: clamp(4.5rem, 9vw, 5.5rem); height: auto; filter: drop-shadow(0 .5rem 1rem var(--color-shade)); margin-bottom: var(--space-xs); }
+.marquee b { font-weight: 600; font-size: var(--text-sm); }
+.marquee span { font-size: .75rem; color: var(--color-ink-3); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee__track { animation: roll 40s linear infinite; }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  @keyframes roll { to { transform: translateX(calc(-50% - clamp(1.5rem, 4vw, 3rem) / 2)); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { flex-wrap: wrap; justify-content: center; width: auto; padding-inline: var(--gutter); }
+  .marquee li[aria-hidden] { display: none; }
+}
+
+/* settings */
+.split { display: grid; gap: clamp(1.75rem, 5vw, 4rem); align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.cats { display: grid; gap: var(--space-sm); padding: var(--space-lg); width: 100%; }
+.cat { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm); border-radius: .875rem; background: var(--color-glass); }
+.cat b { font-size: var(--text-sm); font-weight: 600; width: 6rem; flex: none; }
+
+/* close: specs + download */
+.close { display: grid; gap: var(--space-xl); align-items: end; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+.specs { display: flex; flex-wrap: wrap; gap: var(--space-lg) var(--space-xl); margin: var(--space-lg) 0 0; }
+.specs div { display: grid; }
+.specs dt { color: var(--color-ink-3); font-size: var(--text-sm); order: 2; }
+.specs dd { margin: 0; font: 700 var(--text-xl) / 1.1 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.close__cta { display: grid; gap: var(--space-sm); justify-items: start; }
+
+footer { padding: var(--space-xl) var(--gutter) var(--space-2xl); max-width: 70rem; margin: 0 auto; border-top: 1px solid var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-3); }
+footer a { color: var(--color-ink-2); }
+
+@media (max-width: 35rem) {
+  .nav__links a:not(.btn) { display: none; }
+  .nav, .nav__links { gap: var(--space-sm); }
+  .nav .btn { padding-inline: var(--space-sm); }
+  .dock .ico:nth-child(n+5) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .slot video { transition: opacity 150ms; }
+  .btn:hover, .btn:active { transform: none; }
+}
+@media (max-width: 25rem) {
+  .nav .btn span { display: none; }
+  .feedback { padding: var(--space-md); }
+  .feedback__header h2 { font-size: var(--text-md); }
+}
+@media (max-width: 22rem) {
+  .brand span { display: none; }
+  .feedback__header { gap: var(--space-xs); }
+  .feedback__header h2 { font-size: 1rem; }
+  .feedback__actions { font-size: .8125rem; gap: var(--space-xs); }
+  .feedback .btn { padding-inline: var(--space-sm); }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="./" aria-label="SmartDock"><img src="icon.png?v=2" alt="" width="32" height="32"><span>SmartDock</span></a>
+  <div class="nav__links">
+    <a href="#looks">Features</a>
+    <button type="button" class="nav__feedback" aria-haspopup="dialog" aria-controls="feedback" hidden>Feedback</button>
+    <!-- pinned to the release asset: /releases/latest skips pre-releases -->
+    <a class="btn btn--sm" href="https://github.com/TomYang1993/smartdock/releases/download/v0.1.0-beta.5/SmartDock-0.1.0-beta.5.dmg">Download<span> beta</span></a>
+  </div>
+</nav>
+
+<dialog id="feedback" class="feedback" aria-labelledby="feedback-title">
+  <div class="feedback__header">
+    <img src="icon.png?v=2" alt="" width="36" height="36">
+    <h2 id="feedback-title">SmartDock feedback</h2>
+    <button type="button" class="feedback__close" aria-label="Close feedback">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <form>
+    <textarea aria-label="Your feedback" placeholder="What’s working well? What would you change?" rows="5" maxlength="2000" required autofocus></textarea>
+    <label>Email <span>(optional, for a reply)</span>
+      <input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com">
+    </label>
+    <p role="alert"></p>
+    <div class="feedback__actions">
+      <a href="/privacy/">Privacy</a>
+      <button class="btn btn--sm" type="submit">Send feedback</button>
+    </div>
+  </form>
+  <p role="status"></p>
+</dialog>
+
+<main>
+  <header class="hero wrap">
+    <div class="hero__copy">
+      <h1>Never hit an AI limit by&nbsp;surprise.</h1>
+      <p class="hero__sub">Hover over a Dock icon to check your remaining AI quota or see how much CPU and memory an app uses.</p>
+      <a class="btn" href="https://github.com/TomYang1993/smartdock/releases/download/v0.1.0-beta.5/SmartDock-0.1.0-beta.5.dmg">Download for Mac <small>beta</small></a>
+      <p class="meta">0.1.0-beta.5 · macOS 15+ · Apple silicon &amp; Intel · 8.0 MB</p>
+    </div>
+    <figure class="films" aria-label="SmartDock demos">
+      <div class="films__screen">
+        <video muted playsinline preload="none" poster="media/usage-meter.jpg" src="media/usage-meter.mp4" aria-hidden="false"
+          aria-label="Hovering over Claude, ChatGPT and Grok shows the percentage left. The meter turns red when usage runs low."></video>
+        <video muted playsinline preload="none" poster="media/image-cover.jpg" src="media/image-cover.mp4" aria-hidden="true"
+          aria-label="A custom picture fills each Dock icon as AI usage increases. ChatGPT shows 35% left."></video>
+      </div>
+      <div class="films__controls" hidden>
+        <button type="button" class="films__icon" id="playback" aria-label="Play demos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 3 21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+        </button>
+        <div class="films__modes" role="group" aria-label="Choose a demo">
+          <button type="button" aria-pressed="true">Usage meter</button>
+          <button type="button" aria-pressed="false">Image cover</button>
+        </div>
+        <button type="button" class="films__icon" id="expand" aria-label="Full screen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+        </button>
+      </div>
+      <noscript><a href="media/usage-meter.mp4">Watch usage meter</a> · <a href="media/image-cover.mp4">Watch image cover</a></noscript>
+      <p class="meta" role="status"></p>
+    </figure>
+  </header>
+
+  <section id="looks" class="wrap">
+    <h2 class="h2">The right number for each kind of app.</h2>
+    <!-- To add a use case: copy one <li class="case"> and swap the demo icon and title. Cards use live CSS demos, not recordings: they stay sharp. The grid reflows on its own. -->
+    <ul class="cases">
+      <li class="case glass">
+        <figure class="slot case__slot">
+          <div class="demo" aria-hidden="true"><div class="ico ico--lg"><img src="apps/claude.png" alt=""><canvas class="led" data-levels="82 61 38 17"></canvas></div></div>
+        </figure>
+        <h3>AI usage, like a battery</h3>
+      </li>
+
+      <li class="case glass">
+        <figure class="slot case__slot">
+          <div class="demo" aria-hidden="true"><div class="ico ico--lg drain cover" style="--m:url(apps/deepseek-harness.png);--pic:url(icon.png?v=2);--p:38"><img src="apps/deepseek-harness.png" alt=""><div class="pic"></div><div class="num"><span>38%</span></div></div></div>
+        </figure>
+        <h3>Image cover, your own picture</h3>
+      </li>
+
+      <li class="case glass">
+        <figure class="slot case__slot">
+          <div class="demo" aria-hidden="true"><div class="ico ico--lg rise" style="--m:url(apps/pikpak.png);--p:71"><img src="apps/pikpak.png" alt=""><div class="fill fill--drive"></div><div class="num"><span>71%</span></div></div></div>
+        </figure>
+        <h3>Cloud storage</h3>
+      </li>
+
+      <li class="case glass">
+        <figure class="slot case__slot">
+          <div class="demo" aria-hidden="true"><div class="ico ico--lg busy" style="--m:url(apps/capcut.png)"><img src="apps/capcut.png" alt=""><div class="rings"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="42" stroke-width="9"/><circle class="cpu" cx="50" cy="50" r="42" stroke-width="9" pathLength="100"/><circle class="t" cx="50" cy="50" r="30" stroke-width="9"/><circle class="mem" cx="50" cy="50" r="30" stroke-width="9" pathLength="100"/></svg></div><div class="num"><span>52</span></div></div></div>
+        </figure>
+        <h3>CPU and memory</h3>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap apps-sec">
+    <h2 class="h2">Works with the apps already in your Dock.</h2>
+  </section>
+  <div class="marquee" aria-label="Supported apps">
+    <ul class="marquee__track">
+        <li><img src="apps/claude.png" alt="" width="88" height="88"><b>Claude</b><span>usage left</span></li>
+        <li><img src="apps/chatgpt.png" alt="" width="88" height="88"><b>ChatGPT</b><span>usage left</span></li>
+        <li><img src="apps/grok-bot.png" alt="" width="88" height="88"><b>Grok Bot</b><span>usage left</span></li>
+        <li><img src="apps/antigravity.png" alt="" width="88" height="88"><b>Antigravity</b><span>usage left</span></li>
+        <li><img src="apps/deepseek-harness.png" alt="" width="88" height="88"><b>DeepSeek</b><span>balance</span></li>
+        <li><img src="apps/pikpak.png" alt="" width="88" height="88"><b>PikPak</b><span>storage</span></li>
+        <li><img src="apps/xcode.png" alt="" width="88" height="88"><b>Xcode</b><span>CPU &amp; memory</span></li>
+        <li><img src="apps/notion.png" alt="" width="88" height="88"><b>Notion</b><span>CPU &amp; memory</span></li>
+        <li><img src="apps/telegram.png" alt="" width="88" height="88"><b>Telegram</b><span>CPU &amp; memory</span></li>
+        <li><img src="apps/safari.png" alt="" width="88" height="88"><b>Safari</b><span>CPU &amp; memory</span></li>
+        <li><img src="apps/godot.png" alt="" width="88" height="88"><b>Godot</b><span>CPU &amp; memory</span></li>
+        <li><img src="apps/capcut.png" alt="" width="88" height="88"><b>CapCut</b><span>CPU &amp; memory</span></li>
+        <li aria-hidden="true"><img src="apps/claude.png" alt="" width="88" height="88"><b>Claude</b><span>usage left</span></li>
+        <li aria-hidden="true"><img src="apps/chatgpt.png" alt="" width="88" height="88"><b>ChatGPT</b><span>usage left</span></li>
+        <li aria-hidden="true"><img src="apps/grok-bot.png" alt="" width="88" height="88"><b>Grok Bot</b><span>usage left</span></li>
+        <li aria-hidden="true"><img src="apps/antigravity.png" alt="" width="88" height="88"><b>Antigravity</b><span>usage left</span></li>
+        <li aria-hidden="true"><img src="apps/deepseek-harness.png" alt="" width="88" height="88"><b>DeepSeek</b><span>balance</span></li>
+        <li aria-hidden="true"><img src="apps/pikpak.png" alt="" width="88" height="88"><b>PikPak</b><span>storage</span></li>
+        <li aria-hidden="true"><img src="apps/xcode.png" alt="" width="88" height="88"><b>Xcode</b><span>CPU &amp; memory</span></li>
+        <li aria-hidden="true"><img src="apps/notion.png" alt="" width="88" height="88"><b>Notion</b><span>CPU &amp; memory</span></li>
+        <li aria-hidden="true"><img src="apps/telegram.png" alt="" width="88" height="88"><b>Telegram</b><span>CPU &amp; memory</span></li>
+        <li aria-hidden="true"><img src="apps/safari.png" alt="" width="88" height="88"><b>Safari</b><span>CPU &amp; memory</span></li>
+        <li aria-hidden="true"><img src="apps/godot.png" alt="" width="88" height="88"><b>Godot</b><span>CPU &amp; memory</span></li>
+        <li aria-hidden="true"><img src="apps/capcut.png" alt="" width="88" height="88"><b>CapCut</b><span>CPU &amp; memory</span></li>
+    </ul>
+  </div>
+
+
+  <section class="wrap">
+    <div class="split">
+      <div>
+        <h2 class="h2">Sorted for you.<br>Nothing on until you say so.</h2>
+        <p class="lede">SmartDock reads the apps already in your Dock and puts each in the right category. Drag one to another category if you disagree, then switch on only the ones you want.</p>
+      </div>
+      <!-- media/settings.mp4 (1:1, silent loop) -->
+      <figure class="slot slot--square glass">
+        <div class="demo cats" aria-hidden="true">
+          <div class="cat"><b>AI tools</b><div class="ico ico--sm" style="--m:url(apps/claude.png);--p:80"><img src="apps/claude.png" alt=""><div class="fill"></div></div><div class="ico ico--sm" style="--m:url(apps/antigravity.png);--p:18"><img src="apps/antigravity.png" alt=""><div class="fill fill--low"></div></div><div class="ico ico--sm" style="--m:url(apps/chatgpt.png);--p:55"><img src="apps/chatgpt.png" alt=""><div class="fill"></div></div></div>
+          <div class="cat"><b>Cloud drives</b><div class="ico ico--sm" style="--m:url(apps/pikpak.png);--p:60"><img src="apps/pikpak.png" alt=""><div class="fill fill--drive"></div></div></div>
+          <div class="cat"><b>Everything else</b><div class="ico ico--sm" style="--m:url(apps/godot.png)"><img src="apps/godot.png" alt=""></div><div class="ico ico--sm" style="--m:url(apps/capcut.png)"><img src="apps/capcut.png" alt=""></div></div>
+        </div>
+        <video muted loop playsinline preload="metadata" aria-label="SmartDock Settings sorting Dock apps into categories"><source src="media/settings.mp4" type="video/mp4"></video>
+      </figure>
+    </div>
+  </section>
+
+  <section id="get" class="wrap">
+    <div class="close">
+      <div>
+        <h2 class="h2">Small enough to forget it's running.</h2>
+        <dl class="specs">
+          <div><dt>download</dt><dd>8.0 MB</dd></div>
+        </dl>
+      </div>
+      <div class="close__cta">
+        <a class="btn" href="https://github.com/TomYang1993/smartdock/releases/download/v0.1.0-beta.5/SmartDock-0.1.0-beta.5.dmg">Download for Mac <small>beta</small></a>
+        <p class="meta">0.1.0-beta.5 (beta) · macOS 15+ · Apple silicon &amp; Intel · lives in your menu bar</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a href="/">More projects</a> · <a href="https://x.com/yslifejourney">Follow on X @yslifejourney</a>
+</footer>
+
+<script>
+  (() => {
+    const open = document.querySelector('.nav__feedback');
+    const dialog = document.getElementById('feedback');
+    const form = dialog.querySelector('form');
+    const message = form.querySelector('textarea');
+    const email = form.elements.email;
+    const send = form.querySelector('button');
+    const error = form.querySelector('[role="alert"]');
+    const status = dialog.querySelector('[role="status"]');
+    const close = dialog.querySelector('.feedback__close');
+
+    open.hidden = false;
+    open.onclick = () => {
+      form.hidden = false;
+      status.textContent = '';
+      dialog.showModal();
+    };
+    close.onclick = () => dialog.close();
+    form.oninput = () => {
+      message.setCustomValidity('');
+      error.textContent = '';
+    };
+
+    form.onsubmit = async event => {
+      event.preventDefault();
+      if (send.disabled) return;
+      const text = message.value.trim();
+      if (!text) {
+        message.setCustomValidity('Please write a message first.');
+        message.reportValidity();
+        return;
+      }
+
+      error.textContent = '';
+      email.readOnly = message.readOnly = send.disabled = true;
+      send.textContent = 'Sending…';
+      try {
+        const response = await fetch('/api/smartdock/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, email: email.value.trim() }),
+          signal: AbortSignal.timeout(15000),
+        });
+        if (response.status === 400) {
+          error.textContent = 'Check your message and email address, or leave the email blank.';
+          return;
+        }
+        if (response.status === 429) {
+          error.textContent = 'Too many messages. Please try again in a minute.';
+          return;
+        }
+        if (response.status !== 201) throw new Error();
+        form.reset();
+        form.hidden = true;
+        status.textContent = 'Thanks! Your feedback was received.';
+        if (dialog.open) close.focus();
+      } catch {
+        error.textContent = 'Couldn’t confirm delivery. Check your connection and try again.';
+      } finally {
+        email.readOnly = message.readOnly = send.disabled = false;
+        send.textContent = 'Send feedback';
+      }
+    };
+  })();
+
+  // Only the selected demo plays. Keep the last frame underneath the crossfade.
+  (() => {
+    const films = document.querySelector('.films');
+    const clips = films.querySelectorAll('video');
+    const modes = films.querySelectorAll('.films__modes button');
+    const playback = document.getElementById('playback');
+    const expand = document.getElementById('expand');
+    const status = films.querySelector('[role="status"]');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = clips[0];
+    let visible = false;
+    let playing = !reduced.matches && !navigator.connection?.saveData;
+
+    function sync() {
+      const clip = current;
+      status.textContent = '';
+      playback.setAttribute('aria-label', playing ? 'Pause demos' : 'Play demos');
+      if (!playing || !visible || document.hidden) {
+        clip.pause();
+        return;
+      }
+      clip.play().catch(error => {
+        if (clip !== current || error.name === 'AbortError') return;
+        playing = false;
+        sync();
+        if (clip.error) status.textContent = 'This demo couldn’t load. Try the other demo or reload the page.';
+      });
+    }
+
+    function select(clip) {
+      current.pause();
+      current = clip;
+      clips.forEach((item, i) => {
+        item.setAttribute('aria-hidden', item !== current);
+        modes[i].setAttribute('aria-pressed', item === current);
+      });
+      current.currentTime = 0;
+      playing = true;
+      sync();
+    }
+
+    clips.forEach((clip, i) => {
+      modes[i].addEventListener('click', () => select(clip));
+      clip.addEventListener('ended', () => {
+        if (clip !== current) return;
+        if (reduced.matches || navigator.connection?.saveData) {
+          playing = false;
+          sync();
+        } else {
+          select(clips[(i + 1) % clips.length]);
+        }
+      });
+    });
+    // Warm up the second clip only after the first starts streaming.
+    clips[0].addEventListener('playing', () => {
+      if (!reduced.matches && !navigator.connection?.saveData) clips[1].preload = 'auto';
+    }, { once: true });
+    playback.addEventListener('click', () => {
+      playing = !playing;
+      sync();
+    });
+    reduced.addEventListener('change', () => {
+      playing = false;
+      sync();
+    });
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }).observe(films);
+
+    if (document.fullscreenEnabled) {
+      expand.addEventListener('click', () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else films.requestFullscreen();
+      });
+      document.addEventListener('fullscreenchange', () => {
+        expand.setAttribute('aria-label', document.fullscreenElement ? 'Exit full screen' : 'Full screen');
+      });
+    } else if (current.webkitEnterFullscreen) {
+      expand.addEventListener('click', () => current.webkitEnterFullscreen());
+    } else {
+      expand.remove();
+    }
+    films.querySelector('.films__controls').hidden = false;
+  })();
+
+  // LED panel, ported from the app's DotMatrixOverlay (design .led, round dots, battery palette,
+  // strength .85, backdrop .55, intro motion). Each level replays the intro, like a fresh hover.
+  (() => {
+    const F = {"0":["01110","10001","10011","10101","11001","10001","01110"],"1":["00100","01100","00100","00100","00100","00100","01110"],"2":["01110","10001","00001","00010","00100","01000","11111"],"3":["11110","00001","00001","01110","00001","00001","11110"],"4":["00010","00110","01010","10010","11111","00010","00010"],"5":["11111","10000","11110","00001","00001","10001","01110"],"6":["00110","01000","10000","11110","10001","10001","01110"],"7":["11111","00001","00010","00100","01000","01000","01000"],"8":["01110","10001","10001","01110","10001","10001","01110"],"9":["01110","10001","10001","01111","00001","00010","01100"]};
+    const F3 = {"0":["111","101","101","101","101","101","111"],"1":["010","110","010","010","010","010","111"]};
+    const N = 17, STRENGTH = .85, BACKDROP = .55, INK = '8,8,13';
+    const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - (1 - x) ** 3;
+    const hash = (a, b = 0) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+    function digits(text) {
+      const font = text.length * 6 - 1 + 2 <= N * .8 ? F : F3; // "100" needs the 3-wide font
+      const adv = font['0'][0].length + 1, set = new Set(); let x = 0;
+      for (const ch of text) { font[ch].forEach((row, y) => [...row].forEach((b, i) => b === '1' && set.add((x + i) * 1000 + y))); x += adv; }
+      const w = x - 1, c0 = Math.floor((N - w) / 2), r0 = Math.floor((N - 7) / 2), cells = new Set();
+      set.forEach(k => cells.add((Math.floor(k / 1000) + c0) * 1000 + (k % 1000) + r0));
+      return { cells, c0, r0, w, h: 7 };
+    }
+    function draw(cv, level, t) {
+      const dpr = devicePixelRatio || 1, S = cv.clientWidth;
+      if (cv.width !== Math.round(S * dpr)) { cv.width = cv.height = Math.round(S * dpr); }
+      const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, S, S);
+      const ax = S * .1, aw = S * .8, rad = aw * .225, p = aw / N, r = p * .36;
+      const color = level <= .2 ? '255,69,59' : '51,214,107';
+      const dot = (x, y, rr, c, a) => { if (a <= .003) return; g.fillStyle = `rgba(${c},${Math.min(1, a)})`; g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); };
+      g.fillStyle = `rgba(${INK},${BACKDROP * .75})`; g.beginPath(); g.roundRect(ax, ax, aw, aw, rad); g.fill();
+      const lit = Math.round(level * N), d = digits(String(Math.round(level * 100)));
+      const inside = (x, y) => { const m = p * .3, b0 = ax + m, b1 = ax + aw - m, rr = Math.max(0, rad - m);
+        if (x < b0 || x > b1 || y < b0 || y > b1) return false;
+        const cx = Math.min(Math.max(x, b0 + rr), b1 - rr), cy = Math.min(Math.max(y, b0 + rr), b1 - rr);
+        return (x - cx) ** 2 + (y - cy) ** 2 <= rr * rr; };
+      const cells = [];
+      for (let row = 0; row < N; row++) for (let c = 0; c < N; c++) {
+        const x = ax + (c + .5) * p, y = ax + (row + .5) * p;
+        if (inside(x, y)) cells.push({ c, row, x, y, yb: N - 1 - row });
+      }
+      for (const k of cells) {
+        if (d.cells.has(k.c * 1000 + k.row)) continue;
+        if (k.yb < lit && t > k.yb * .03) {
+          const a = STRENGTH * .9;
+          if (k.yb === lit - 1) { dot(k.x, k.y, r, '255,255,255', a * .75); dot(k.x, k.y, r * .8, color, a * .5); }
+          else dot(k.x, k.y, r, color, a);
+        } else dot(k.x, k.y, r * .85, '255,255,255', .07 + .1 * STRENGTH);
+      }
+      g.fillStyle = `rgba(${INK},${(.4 + BACKDROP * .45) * ease(t / .25)})`; g.beginPath();
+      g.roundRect(ax + (d.c0 - 1) * p, ax + (d.r0 - 1) * p, (d.w + 2) * p, (d.h + 2) * p, p * .9); g.fill();
+      for (const k of cells) if (d.cells.has(k.c * 1000 + k.row))
+        dot(k.x, k.y, r * 1.08, '255,255,255', ease((t - .25 - hash(k.c, k.row) * .35) / .12));
+    }
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('canvas.led').forEach(cv => {
+      const levels = cv.dataset.levels.split(' ').map(v => v / 100);
+      if (still) { draw(cv, levels[0], 100); addEventListener('resize', () => draw(cv, levels[0], 100)); return; }
+      let i = 0, t0 = performance.now();
+      const frame = now => {
+        let t = (now - t0) / 1000;
+        if (t > 2.6) { i = (i + 1) % levels.length; t0 = now; t = 0; }
+        draw(cv, levels[i], Math.min(t, 1.7)); // intro, then hold still
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    });
+  })();
+
+  // Show each clip once it actually loads; a missing file just leaves the demo.
+  document.querySelectorAll('.slot video').forEach(v => {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => reduced.matches ? v.pause() : v.play().catch(() => {});
+    reduced.addEventListener('change', update);
+    update();
+    const show = () => v.closest('.slot').classList.add('ready');
+    if (v.readyState >= 2) show(); else v.addEventListener('loadeddata', show, { once: true });
+  });
+</script>
+</body>
+</html>
