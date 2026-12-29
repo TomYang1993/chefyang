@@ -30,7 +30,8 @@ h1 { margin: 5.4cqw 0 6cqw; font-size: 15.7cqw; letter-spacing: -.003em; line-he
 .word,.star { color: var(--ink); font-weight: var(--w,800) }
 .word { display: inline-flex; margin-right: .045em }
 .word span { display: inline-block; transform-origin: 50% 75% }
-.flower { color: #ffca12; width: .86em; transform: rotate(-10deg) }
+.pan { width: 1.06em; transform: translateY(-.04em); overflow: visible; transform-origin: 74% 32% }
+.egg { transform-origin: 46px 60px }
 .arrow { color: #ff9205; width: 1em; transform: translateY(.095em) rotate(48deg); margin-right: .12em }
 .star { font-size: .85em; transform: rotate(12deg); line-height: 1 }
 section { gap: clamp(1rem, 2.3vw, 2rem); align-items: flex-start }

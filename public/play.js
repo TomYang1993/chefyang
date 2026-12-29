@@ -1,7 +1,8 @@
 const hero = document.querySelector('h1');
 const remix = document.querySelector('#remix');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-const flower = document.querySelector('.flower');
+const pan = document.querySelector('.pan');
+const egg = pan.querySelector('.egg');
 const eyes = document.querySelector('#eyes');
 const words = [...document.querySelectorAll('.word')];
 const colors = words.map(word => word.style.getPropertyValue('--ink'));
@@ -34,23 +35,31 @@ function measure() {
 new ResizeObserver(measure).observe(hero);
 document.fonts.ready.then(measure);
 
-function animate(el, frames, duration, delay = 0) {
+function animate(el, frames, duration, delay = 0, easing = 'cubic-bezier(.22,.7,.34,1)') {
   if (!motion.matches) return;
   el.getAnimations().forEach(animation => animation.cancel());
-  el.animate(frames, { duration, delay, easing: 'cubic-bezier(.22,.7,.34,1)' });
+  el.animate(frames, { duration, delay, easing });
 }
 function wave() {
   letters.forEach(({ span }, i) => animate(span,
     [{ translate: '0 0' }, { translate: '0 -.15em', rotate: i % 2 ? '7deg' : '-7deg' }, { translate: '0 0' }],
     480, i * 22));
-  animate(flower, [{ rotate: '0deg' }, { rotate: '360deg' }], 800);
+  animate(pan, [
+    { rotate: '0deg' }, { rotate: '-11deg', offset: .18 },
+    { rotate: '13deg', offset: .32 }, { rotate: '-5deg', offset: .8 }, { rotate: '0deg' }
+  ], 760, 0, 'ease-in-out');
+  // Give the egg a parabolic arc while it turns at a constant speed.
+  animate(egg, Array.from({ length: 17 }, (_, i) => {
+    const t = i / 16;
+    return { transform: `translateY(${-4 * 34 * t * (1 - t)}px) rotate(${360 * t}deg)` };
+  }), 460, 160, 'linear');
   animate(document.querySelector('.star'), [{ rotate: '0deg' }, { rotate: '180deg' }], 850);
   animate(document.querySelector('.arrow'), [{ translate: '0 0' }, { translate: '.13em .15em' }, { translate: '0 0' }], 520, 440);
 }
 function shuffle() {
   mix = (mix + 1) % colors.length;
   words.forEach((word, i) => word.style.color = colors[(i + mix) % colors.length]);
-  flower.style.color = mix ? colors[(mix + 1) % colors.length] : '';
+  pan.style.color = mix ? colors[(mix + 1) % colors.length] : '';
   wave();
   animate(remix.querySelector('svg'), [{ rotate: '0deg' }, { rotate: '360deg' }], 520);
 }
@@ -67,8 +76,8 @@ hero.addEventListener('pointermove', event => {
     const rect = hero.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
-    const face = flower.getBoundingClientRect();
-    eyes.setAttribute('transform', `translate(${4 * Math.tanh((event.clientX - face.x - face.width / 2) / 100)},${4 * Math.tanh((event.clientY - face.y - face.height / 2) / 100)})`);
+    const face = egg.getBoundingClientRect();
+    eyes.setAttribute('transform', `translate(${2.4 * Math.tanh((event.clientX - face.x - face.width / 2) / 100)},${2.4 * Math.tanh((event.clientY - face.y - face.height / 2) / 100)})`);
     for (const { span, weight, x: cx, y: cy } of letters) {
       const t = Math.max(0, 1 - Math.hypot(x - cx, y - cy) / (rect.width * .22));
       span.style.fontWeight = String(weight + ((weight > 630 ? 300 : 800) - weight) * t);
